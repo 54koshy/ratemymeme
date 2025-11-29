@@ -1,0 +1,216 @@
+.leaderboard-container {
+  width: 100%;
+  animation: fadeIn 0.6s ease-in;
+}
+
+.leaderboard-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  animation: slideDown 0.8s ease-out;
+}
+
+.leaderboard-header h2 {
+  color: white;
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+  font-weight: 800;
+  font-family: 'Fredoka', sans-serif;
+  letter-spacing: -1px;
+}
+
+.leaderboard-header p {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 1.3rem;
+  font-weight: 500;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+.leaderboard-item {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 25px;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 3px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.leaderboard-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 25px;
+  padding: 3px;
+  background: linear-gradient(135deg, #FF6B9D, #F8B500, #FF6B9D);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.leaderboard-item:hover {
+  transform: translateX(10px) scale(1.02);
+  box-shadow: 0 15px 50px rgba(255, 107, 157, 0.3);
+}
+
+.leaderboard-item:hover::before {
+  opacity: 1;
+}
+
+.rank-badge {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #FF6B9D 0%, #F8B500 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  min-width: 80px;
+  text-align: center;
+  font-family: 'Fredoka', sans-serif;
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.leaderboard-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 20px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #f0f0f0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 3px solid #FF6B9D;
+  transition: transform 0.3s ease;
+}
+
+.leaderboard-item:hover .leaderboard-image {
+  transform: scale(1.1) rotate(2deg);
+}
+
+.leaderboard-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.leaderboard-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.leaderboard-info h3 {
+  font-size: 2rem;
+  color: #333;
+  margin: 0;
+  font-weight: 800;
+  font-family: 'Fredoka', sans-serif;
+}
+
+.author {
+  color: #888;
+  font-size: 1.1rem;
+  margin: 0;
+  font-weight: 500;
+}
+
+.leaderboard-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 0.75rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-weight: 700;
+  background: linear-gradient(135deg, #FF6B9D 0%, #F8B500 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 1.3rem;
+  font-family: 'Fredoka', sans-serif;
+}
+
+.loading {
+  text-align: center;
+  color: white;
+  font-size: 2rem;
+  padding: 4rem;
+  font-weight: 600;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.empty-state {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 30px;
+  padding: 4rem 3rem;
+  color: #666;
+  font-size: 1.4rem;
+  font-weight: 600;
+  border: 3px dashed #FF6B9D;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .leaderboard-item {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  .rank-badge {
+    min-width: auto;
+    font-size: 2.5rem;
+  }
+
+  .leaderboard-image {
+    width: 100%;
+    height: 250px;
+  }
+
+  .leaderboard-stats {
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .leaderboard-header h2 {
+    font-size: 2.5rem;
+  }
+
+  .leaderboard-info h3 {
+    font-size: 1.5rem;
+  }
+}
